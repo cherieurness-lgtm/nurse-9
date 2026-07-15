@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b10"><title>Synced Cultural Care Teleprompter</title>
+<style>
+:root{--bg:#070a0f;--panel:#111722;--text:#f5f7fb;--muted:#94a3b8;--active:#ffe66d;--cue:#ff4d67}
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;overflow:hidden}
+button,input{font:inherit}button{border:0;border-radius:12px;padding:13px;font-weight:900;background:#263244;color:#fff}button.primary{background:#44d7b6;color:#06110f}
+#join{position:fixed;inset:0;z-index:50;background:#070a0ff5;display:flex;align-items:center;justify-content:center;padding:22px}
+.card{width:min(560px,100%);background:var(--panel);padding:25px;border-radius:24px;text-align:center;border:1px solid #2a3545}
+.card h1{font-size:clamp(27px,7vw,43px)}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+input{width:100%;padding:15px;border-radius:12px;border:1px solid #405069;background:#0b1018;color:#fff;text-align:center;font-size:21px;text-transform:uppercase}
+header{height:102px;padding:12px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:#0d121a;border-bottom:1px solid #253041}
+.meta small{color:var(--muted);text-transform:uppercase}.meta b{display:block;font-size:20px;margin-top:4px}#timer{font-size:35px;font-weight:900;color:var(--active)}
+#status{text-align:right}#cue{display:none;position:fixed;top:112px;left:50%;transform:translateX(-50%);background:var(--cue);padding:15px 22px;border-radius:16px;font-size:clamp(22px,6vw,34px);font-weight:900;z-index:20;white-space:nowrap}
+main{height:calc(100vh - 242px);overflow:auto;scroll-behavior:smooth;padding:35vh 7vw 42vh}.section{max-width:1100px;margin:auto auto 100px;opacity:.25}.section.current{opacity:1}
+.head{font-size:clamp(18px,4vw,24px);font-weight:900;margin-bottom:20px;color:#44d7b6}.words{font-size:clamp(34px,8vw,58px);line-height:1.48;font-weight:750}
+.word.done{color:#8795a5}.word.active{background:var(--active);color:#111;border-radius:6px}
+footer{height:140px;background:#0d121a;border-top:1px solid #253041;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.controls{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#viewerMsg{text-align:center;color:var(--muted);padding:13px}.progress{height:10px;background:#202938;border-radius:10px;margin-top:10px;overflow:hidden}#bar{height:100%;width:0;background:var(--active)}
+@media(max-width:600px){header{height:92px}header .meta b{font-size:15px}#timer{font-size:29px}main{height:calc(100vh - 232px)}.controls{grid-template-columns:repeat(2,1fr)}}
+</style></head><body>
+<div id="join"><div class="card"><h1>Synchronized Teleprompter</h1><p>One host controls every phone across Canada.</p>
+<input id="code" maxlength="8" placeholder="SESSION CODE">
+<div class="row"><button class="primary" id="host">Create as Host</button><button id="viewer">Join as Viewer</button></div>
+<p id="joinMsg" style="color:#ff9cab"></p></div></div>
+<header><div class="meta"><small>Presenter</small><b id="presenter">Melanie</b></div><div><small style="color:var(--muted)">TIME LEFT</small><div id="timer">04:50</div></div><div class="meta" id="status"><small>Connection</small><b id="connection">Not joined</b></div></header>
+<div id="cue">CHANGE TO SLIDE 2</div><main id="prompter"></main>
+<footer><div id="hostControls" class="controls" style="display:none"><button class="primary" id="play">Start</button><button id="reset">Reset</button><button id="prev">◀ Slide</button><button id="next">Slide ▶</button></div>
+<div id="viewerMsg">Waiting for host…</div><div class="progress"><div id="bar"></div></div></footer>
+<script>
+const sections=[{"slide": 1, "presenter": "Melanie", "duration": 43, "title": "Title — Culturally Appropriate Care", "text": "Good afternoon everyone. My name is Melanie, and alongside Elida, Brooke, and Cherie, we'd like to welcome you to our presentation on Culturally Appropriate Care: Promoting Equity, Trust, and Better Health Outcomes. As Licensed Practical Nurses transitioning into Registered Nursing, we recognize that our role extends beyond providing competent clinical care. Throughout this presentation we'll discuss how culturally appropriate care supports those professional responsibilities while improving patient outcomes. We'll begin by exploring how patients define culturally appropriate care."}, {"slide": 2, "presenter": "Melanie", "duration": 36, "title": "Patients Define Cultural Care", "text": "Culturally appropriate care begins with the patient. Patients decide whether care is culturally appropriate based on whether they feel respected, heard, understood, and emotionally safe. This patient-centred approach reflects the ethical responsibilities outlined in the Canadian Nurses Association Code of Ethics and prepares us for the broader RN role. The core pillars of culturally appropriate care include cultural safety, cultural humility, and self-reflection. I'll now hand things over to Elida."}, {"slide": 3, "presenter": "Elida", "duration": 29, "title": "The Impact of Cultural Care", "text": "Canada's diverse population makes culturally appropriate care essential in every healthcare setting. When patients feel respected and understood, communication improves, trust increases, and health outcomes improve while health inequities are reduced. Registered Nurses advocate for health equity, recognize barriers that affect vulnerable populations, and influence positive change within healthcare."}, {"slide": 4, "presenter": "Elida", "duration": 28, "title": "Core Pillars of Cultural Care", "text": "Cultural humility reminds us to remain open and willing to learn, while self-reflection helps us recognize our own biases before they affect patient care. The Four C's of assessment—Call, Cause, Cope, and Concerns—encourage meaningful conversations that strengthen holistic assessment and critical thinking. I'll now hand things over to Brooke."}, {"slide": 5, "presenter": "Brooke", "duration": 37, "title": "Professional Accountability", "text": "The RN role requires greater leadership, advocacy, critical thinking, and accountability when caring for diverse populations. As we transition from LPN to RN, our role expands beyond providing safe care. The Canadian Nurses Association Code of Ethics reminds us to practice self-reflection, recognize power imbalances, respect patient autonomy, and challenge discrimination. These expectations become even more important as we transition from LPN to RN."}, {"slide": 6, "presenter": "Brooke", "duration": 43, "title": "Indigenous Health Considerations", "text": "Our presentation also highlights Indigenous health considerations. Many Indigenous peoples continue to experience systemic racism, historical trauma, and unequal access to healthcare. As future Registered Nurses, we are expected to build therapeutic relationships, advocate for equitable care, and listen without making assumptions. As future Registered Nurses, we have a responsibility to provide culturally safe care, build respectful partnerships, support reconciliation, and advocate for equitable access to healthcare. Cultural safety is defined by the patient. I'll now hand the presentation over to Cherie."}, {"slide": 7, "presenter": "Cherie", "duration": 30, "title": "Three Strategic Pillars for Practice", "text": "Putting culturally appropriate care into practice means building trust through respectful communication, committing to lifelong learning and self-reflection, and advocating for healthcare equity. Professional accountability is a key expectation of the Registered Nurse role. These leadership behaviours reflect the expanded scope and professional expectations of Registered Nurses."}, {"slide": 8, "presenter": "Cherie", "duration": 32, "title": "The Foundation of Modern Nursing", "text": "In closing, culturally appropriate care is the foundation of modern nursing. By practicing cultural humility, advocating for equity, and continually reflecting on our practice, we improve trust, communication, and patient outcomes for every patient we serve. As we continue our transition from LPN to RN, these principles will guide us in providing safe, ethical, and patient-centred care."}, {"slide": 9, "presenter": "Cherie", "duration": 7, "title": "Questions & Discussion", "text": "Thank you for your attention. We'd now be happy to answer any questions."}, {"slide": 10, "presenter": "All presenters", "duration": 3, "title": "References", "text": "Pause briefly while the first reference slide is displayed."}, {"slide": 11, "presenter": "All presenters", "duration": 2, "title": "References Continued", "text": "End of presentation."}],TOTAL=290,api="/.netlify/functions/session";
+let timeline=[],elapsed=0,state=null,role="",code="",hostToken="",serverOffset=0,active=-1,current=0,pollTimer=null;
+const main=document.getElementById("prompter");let g=0,cum=0;
+sections.forEach((s,si)=>{let words=s.text.trim().split(/\s+/),weights=words.map(w=>1+( /[.!?]$/.test(w)?.75:/[,;:]$/.test(w)?.35:0)),tw=weights.reduce((a,b)=>a+b,0),local=cum;
+let sec=document.createElement("section");sec.className="section";let h=document.createElement("div");h.className="head";h.textContent=`SLIDE ${s.slide} · ${s.presenter} — ${s.title}`;let wrap=document.createElement("div");wrap.className="words";
+words.forEach((w,i)=>{let sp=document.createElement("span");sp.className="word";sp.textContent=w+" ";wrap.appendChild(sp);let d=s.duration*weights[i]/tw;timeline.push({global:g++,section:si,start:local,end:local+d,el:sp});local+=d});cum+=s.duration;sec.append(h,wrap);main.appendChild(sec)});
+function fmt(t){let r=Math.max(0,Math.ceil(TOTAL-t));return String(Math.floor(r/60)).padStart(2,"0")+":"+String(r%60).padStart(2,"0")}
+function sectionAt(t){let a=0;for(let i=0;i<sections.length;i++){if(t<a+sections[i].duration||i===sections.length-1)return{index:i,start:a,end:a+sections[i].duration};a+=sections[i].duration}}
+function livePosition(){if(!state)return 0;if(state.status==="playing"&&state.startedAt)return Math.min(TOTAL,state.position+Math.max(0,(Date.now()+serverOffset-state.startedAt)/1000));return state.position||0}
+function render(){elapsed=livePosition();document.getElementById("timer").textContent=fmt(elapsed);document.getElementById("bar").style.width=(elapsed/TOTAL*100)+"%";let si=sectionAt(elapsed);current=si.index;
+document.getElementById("presenter").textContent=sections[current].presenter;document.querySelectorAll(".section").forEach((e,i)=>e.classList.toggle("current",i===current));
+let item=timeline.find(x=>elapsed>=x.start&&elapsed<x.end);timeline.forEach(x=>{if(x.end<=elapsed){x.el.classList.add("done");x.el.classList.remove("active")}else if(x.start>elapsed)x.el.classList.remove("done","active")});
+if(item&&item.global!==active){active=item.global;item.el.classList.add("active");item.el.scrollIntoView({behavior:"smooth",block:"center"})}
+let cue=document.getElementById("cue");if(si.end-elapsed<=3&&current<sections.length-1&&elapsed<TOTAL){cue.style.display="block";cue.textContent="CHANGE TO SLIDE "+sections[current+1].slide}else cue.style.display="none";
+if(role==="host")document.getElementById("play").textContent=state?.status==="playing"?"Pause":"Start / Resume";requestAnimationFrame(render)}
+async function call(method,body){
+ let r=await fetch(api+"?code="+encodeURIComponent(code),{
+  method,
+  headers:{"content-type":"application/json"},
+  body:body?JSON.stringify(body):undefined,
+  cache:"no-store"
+ });
+ let raw=await r.text(),j={};
+ if(raw){
+  try{j=JSON.parse(raw)}
+  catch{
+   throw Error("Netlify returned a non-JSON response ("+r.status+"): "+raw.slice(0,180))
+  }
+ }
+ if(!r.ok)throw Error(j.error||("Netlify function failed with status "+r.status));
+ if(j.serverNow)serverOffset=j.serverNow-Date.now();
+ return j
+}
+function randomCode(){return Math.random().toString(36).slice(2,8).toUpperCase()}function token(){return crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now()}
+async function createHost(){code=(document.getElementById("code").value.trim().toUpperCase()||randomCode());hostToken=token();let j=await call("POST",{action:"create",hostToken});state=j.state;role="host";history.replaceState(null,"","?code="+code);localStorage.setItem("host-"+code,hostToken);enter()}
+async function joinViewer(){code=document.getElementById("code").value.trim().toUpperCase();if(!code)throw Error("Enter the session code.");let j=await call("GET");state=j;role="viewer";history.replaceState(null,"","?code="+code);enter()}
+function enter(){document.getElementById("join").style.display="none";document.getElementById("connection").textContent="Session "+code;document.getElementById("hostControls").style.display=role==="host"?"grid":"none";document.getElementById("viewerMsg").textContent=role==="host"?"Share code "+code+" with your group.":"Connected to "+code+" — controlled by host.";pollTimer=setInterval(poll,500)}
+async function poll(){try{let j=await call("GET");state=j;document.getElementById("connection").textContent="Connected · "+code}catch(e){document.getElementById("connection").textContent="Reconnecting…"}}
+async function action(name,pos){let j=await call("POST",{action:name,hostToken,position:pos});state=j.state}
+document.getElementById("host").onclick=()=>createHost().catch(e=>document.getElementById("joinMsg").textContent=e.message);
+document.getElementById("viewer").onclick=()=>joinViewer().catch(e=>document.getElementById("joinMsg").textContent=e.message);
+document.getElementById("play").onclick=()=>action(state.status==="playing"?"pause":"play",livePosition());
+document.getElementById("reset").onclick=()=>action("reset");
+document.getElementById("prev").onclick=()=>{let i=Math.max(0,current-1),p=sections.slice(0,i).reduce((a,s)=>a+s.duration,0);action("seek",p)};
+document.getElementById("next").onclick=()=>{let i=Math.min(sections.length-1,current+1),p=sections.slice(0,i).reduce((a,s)=>a+s.duration,0);action("seek",p)};
+let q=new URLSearchParams(location.search).get("code");if(q)document.getElementById("code").value=q.toUpperCase();requestAnimationFrame(render);
+</script></body></html>
